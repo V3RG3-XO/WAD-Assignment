@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Programiz: Free online compilers and code editors for Python, JavaScript, HTML, C, C++ and more. Start coding in your browser with zero setup.">
+  <title>About Programiz and Contact</title>
+  <script>
+    window.tailwind = {
+      config: {
+        theme: {
+          screens: {
+            max520: { max: '520px' },
+            max640: { max: '640px' },
+            max768: { max: '768px' },
+            max868: { max: '868px' },
+            max1024: { max: '1024px' },
+            sm: '640px',
+            md: '768px',
+            lg: '1024px',
+            xl: '1280px'
+          },
+          extend: {
+            fontFamily: {
+              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+              mono: ['Fira Code', 'JetBrains Mono', 'Consolas', 'Courier New', 'monospace']
+            },
+            keyframes: {
+              cursorBlink: { '50%': { opacity: '0' } },
+              fadeInView: {
+                from: { opacity: '0', transform: 'translateY(6px)' },
+                to: { opacity: '1', transform: 'translateY(0)' }
+              }
+            },
+            animation: {
+              cursorBlink: 'cursorBlink 1s step-end infinite',
+              fadeInView: 'fadeInView 0.25s ease-out'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="m-0 min-h-screen overflow-x-hidden bg-white font-sans text-base leading-6 text-slate-600 antialiased">
+
+  <aside class="relative z-[100] max-h-[100px] w-full overflow-hidden border-b border-[#c4e5fa] bg-[#daf0fe] transition-[max-height,opacity,padding,margin] duration-300 ease-in-out [&.is-dismissed]:m-0 [&.is-dismissed]:max-h-0 [&.is-dismissed]:border-b-0 [&.is-dismissed]:py-0 [&.is-dismissed]:opacity-0" id="promoBanner" role="complementary" aria-label="Promotional announcement">
+    <div class="relative mx-auto flex min-h-[52px] max-w-[1360px] items-center justify-center px-6 py-2 max640:py-[10px] max640:pr-11">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-center max640:justify-start max640:gap-[10px] max640:text-left">
+        <div class="inline-flex shrink-0 items-center justify-center">
+          <img src="banner_avatar.png" alt="Student learner thinking" class="block h-[38px] w-auto object-contain">
+        </div>
+        <p class="text-[0.885rem] font-semibold tracking-[-0.1px] text-[#14234b] max640:text-[0.825rem]">Nobody is assessing you right now, so how do you know you're learning the right way?</p>
+        <a href="pro.html" class="group inline-flex items-center gap-1.5 whitespace-nowrap rounded bg-[#0056d2] px-[14px] py-1.5 text-[0.825rem] font-semibold text-white transition-[background-color,transform] duration-[180ms] ease-[ease] hover:-translate-y-px hover:bg-[#0043a8]" id="promoActionBtn">
+          <span>Try PRO for $12</span>
+          <svg class="inline-block transition-transform duration-[180ms] ease-[ease] group-hover:translate-x-[3px]" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+      <button type="button" class="absolute right-5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-slate-500 transition-colors duration-[180ms] hover:bg-black/[0.06] hover:text-[#14234b]" id="closeBannerBtn" aria-label="Dismiss banner">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <header class="sticky top-0 z-[90] border-b border-[#edf1f7] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+    <nav id="navbar" role="navigation" aria-label="Main Navigation">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-8 max640:px-4">
+        
+        <a href="index.html" class="flex shrink-0 items-center no-underline" id="brandLogoLink" aria-label="Programiz Home">
+          <div class="inline-flex select-none items-center gap-[7px]">
+            <svg class="block h-[25px] w-auto shrink-0" viewBox="0 0 28 32" width="22" height="26" fill="none" aria-hidden="true">
+              <path d="M4 14V28C4 29.1 4.9 30 6 30H8.5C9.6 30 10.5 29.1 10.5 28V14H4Z" fill="#00A2FF"/>
+              <path d="M4 14L14.5 2.5C15.5 1.5 17 1.5 18 2.5L24 8.5C25 9.5 25 11 24 12L10.5 25.5L4 14Z" fill="#7C3AED"/>
+              <path d="M10.5 25.5L15 20.5L20 25.5L17 28.5C16 29.5 14.5 29.5 13.5 28.5L10.5 25.5Z" fill="#6D28D9"/>
+              <path d="M14.5 2.5L19 7L13.5 12.5L9 8L14.5 2.5Z" fill="#A78BFA"/>
+            </svg>
+            <span class="inline-block font-sans text-[1.42rem] font-extrabold leading-none tracking-[-0.5px] text-[#0056d2]">Programiz</span>
+          </div>
+        </a>
+
+        <div class="flex grow items-center gap-7 max868:hidden" id="navbarMenu">
+          
+          <div class="group relative nav-item dropdown" id="compilersDropdown">
+            <button class="dropdown-toggle inline-flex cursor-pointer items-center gap-1.5 px-1 py-2 text-[0.925rem] font-medium text-slate-600 transition-colors duration-[180ms] hover:text-[#0056d2] group-[.is-open]:text-[#0056d2]" type="button" aria-expanded="false">
+              <span>Online Compilers</span>
+              <svg class="transition-transform duration-[280ms] group-[.is-open]:rotate-180" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.5l3.5 3.5 3.5-3.5"/>
+              </svg>
+            </button>
+            <div class="invisible absolute left-0 top-[calc(100%+10px)] z-[110] min-w-[220px] translate-y-2 rounded-lg border border-slate-200 bg-white py-2 opacity-0 shadow-[0_12px_28px_-4px_rgba(20,35,75,0.12),0_4px_10px_-2px_rgba(20,35,75,0.06)] transition-[opacity,transform,visibility] duration-200 group-[.is-open]:visible group-[.is-open]:translate-y-0 group-[.is-open]:opacity-100">
+              <ul class="list-none"><li><span class="block px-[18px] py-[9px] text-[0.885rem] text-slate-500">Loading compilers...</span></li></ul>
+            </div>
+          </div>
+
+          <div class="group relative nav-item dropdown" id="tutorialsDropdown">
+            <button class="dropdown-toggle inline-flex cursor-pointer items-center gap-1.5 px-1 py-2 text-[0.925rem] font-medium text-slate-600 transition-colors duration-[180ms] hover:text-[#0056d2] group-[.is-open]:text-[#0056d2]" type="button" aria-expanded="false">
+              <span>Tutorials</span>
+              <svg class="transition-transform duration-[280ms] group-[.is-open]:rotate-180" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.5l3.5 3.5 3.5-3.5"/>
+              </svg>
+            </button>
+            <div class="invisible absolute left-0 top-[calc(100%+10px)] z-[110] min-w-[220px] translate-y-2 rounded-lg border border-slate-200 bg-white py-2 opacity-0 shadow-[0_12px_28px_-4px_rgba(20,35,75,0.12),0_4px_10px_-2px_rgba(20,35,75,0.06)] transition-[opacity,transform,visibility] duration-200 group-[.is-open]:visible group-[.is-open]:translate-y-0 group-[.is-open]:opacity-100">
+              <ul class="list-none"><li><span class="block px-[18px] py-[9px] text-[0.885rem] text-slate-500">Loading tutorials...</span></li></ul>
+            </div>
+          </div>
+
+          <div class="max-w-[320px] grow">
+            <div class="group relative flex w-full items-center">
+              <svg class="pointer-events-none absolute left-3 text-slate-400 transition-colors duration-[180ms] group-focus-within:text-[#0056d2]" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7" cy="7" r="5"/>
+                <path d="M11 11l3.5 3.5"/>
+              </svg>
+              <input type="text" class="peer h-[38px] w-full rounded-md border border-slate-200 bg-white py-2 pl-9 pr-[14px] text-sm text-[#14234b] outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-[#0056d2] focus:shadow-[0_0_0_3px_rgba(0,86,210,0.12)]" id="navbarSearchInput" placeholder="Search tutorials & examples" aria-label="Search tutorials and examples">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex shrink-0 items-center gap-4">
+          <a href="pro.html" class="inline-flex h-[38px] items-center justify-center whitespace-nowrap rounded-md border-[1.5px] border-[#0056d2] bg-transparent px-[18px] text-sm font-semibold text-[#0056d2] transition-all duration-[180ms] hover:bg-[#0056d2] hover:text-white hover:shadow-[0_4px_12px_rgba(0,86,210,0.2)] max640:hidden" id="tryProBtn">Try Programiz PRO</a>
+          
+          <button class="group hidden h-[18px] w-6 cursor-pointer flex-col justify-between border-0 bg-transparent p-0 max868:flex" id="mobileToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="h-0.5 w-full rounded-sm bg-[#14234b] transition-[transform,opacity] duration-[250ms] group-[.is-active]:translate-y-2 group-[.is-active]:rotate-45"></span>
+            <span class="h-0.5 w-full rounded-sm bg-[#14234b] transition-[transform,opacity] duration-[250ms] group-[.is-active]:opacity-0"></span>
+            <span class="h-0.5 w-full rounded-sm bg-[#14234b] transition-[transform,opacity] duration-[250ms] group-[.is-active]:-translate-y-2 group-[.is-active]:-rotate-45"></span>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="hidden border-b border-slate-200 bg-white px-6 pb-6 pt-4 shadow-[0_10px_20px_rgba(0,0,0,0.05)] [&.is-open]:block" id="mobileNav" aria-hidden="true">
+        <div class="mb-4">
+          <div class="group relative flex w-full items-center">
+            <svg class="pointer-events-none absolute left-3 text-slate-400 transition-colors duration-[180ms] group-focus-within:text-[#0056d2]" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="5"/>
+              <path d="M11 11l3.5 3.5"/>
+            </svg>
+            <input type="text" class="peer h-[38px] w-full rounded-md border border-slate-200 bg-white py-2 pl-9 pr-[14px] text-sm text-[#14234b] outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-[#0056d2] focus:shadow-[0_0_0_3px_rgba(0,86,210,0.12)]" placeholder="Search tutorials & examples">
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="compiler.html?lang=Python" class="border-b border-slate-100 py-2 text-base font-medium text-[#14234b]">Online Compilers</a>
+          <a href="tutorials.html" class="border-b border-slate-100 py-2 text-base font-medium text-[#14234b]">Tutorials</a>
+          <a href="pro.html" class="mt-2 inline-flex h-[38px] w-full items-center justify-center rounded-md border-[1.5px] border-[#0056d2] px-[18px] text-center text-sm font-semibold text-[#0056d2]">Try Programiz PRO</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto min-h-[55vh] max-w-[1140px] px-6 py-16 max640:px-4 max640:py-10">
+    <section class="mb-16 grid grid-cols-2 items-center gap-10 max768:grid-cols-1" aria-labelledby="aboutTitle"><div><p class="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#0056d2]">About Programiz</p><h1 id="aboutTitle" class="mb-5 text-4xl font-extrabold tracking-tight text-[#14234b] max640:text-3xl">Making programming easier to learn</h1><p class="text-lg leading-relaxed text-slate-600">Programiz helps people take their first steps in programming with approachable tutorials, practical examples, and browser-based coding tools.</p></div><div id="siteStats" class="grid grid-cols-2 gap-4" aria-live="polite"><p class="col-span-2 py-4 text-slate-500">Loading site statistics...</p></div></section>
+    <section id="contact" class="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm max640:p-5"><h2 class="mb-2 text-2xl font-bold text-[#14234b]">Contact us</h2><p class="mb-6 text-slate-600">Send us a message and our team will be in touch.</p><form id="contactForm" class="space-y-4"><div><label for="contactName" class="mb-1 block font-semibold text-[#14234b]">Name</label><input id="contactName" name="name" type="text" autocomplete="name" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div><div><label for="contactEmail" class="mb-1 block font-semibold text-[#14234b]">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div><div><label for="contactMessage" class="mb-1 block font-semibold text-[#14234b]">Message</label><textarea id="contactMessage" name="message" rows="5" required class="w-full resize-y rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></textarea></div><button type="submit" class="rounded-md bg-[#0056d2] px-5 py-3 font-semibold text-white hover:bg-[#0043a8]">Send message</button></form><p id="contactFeedback" class="mt-5 hidden rounded-lg border border-green-200 bg-green-50 p-4 font-medium text-green-800" role="status" aria-live="polite">Your message has been sent.</p></section>
+    <section id="privacy" class="mx-auto mt-10 max-w-2xl scroll-mt-24"><h2 class="mb-2 text-xl font-bold text-[#14234b]">Privacy</h2><p class="text-slate-600">Contact messages are stored so our team can respond to your request.</p></section>
+    <section id="terms" class="mx-auto mt-6 max-w-2xl scroll-mt-24"><h2 class="mb-2 text-xl font-bold text-[#14234b]">Terms of Use</h2><p class="text-slate-600">Programiz learning resources and browser tools are provided for educational use.</p></section>
+  </main>
+
+    <footer class="mt-10 border-t border-slate-200 bg-slate-50 px-8 pb-8 pt-14 max768:px-5 max768:pb-6 max768:pt-10" role="contentinfo" aria-label="Site Footer">
+      <div class="mx-auto max-w-[1140px]">
+        <div class="mb-10 grid grid-cols-3 gap-12 max768:grid-cols-2 max768:gap-8 max520:grid-cols-1 max520:gap-6">
+          
+          <div class="flex flex-col">
+            <h3 class="mb-[18px] text-[0.885rem] font-bold uppercase tracking-[0.6px] text-[#14234b]">Tutorials</h3>
+            <ul class="flex list-none flex-col gap-2.5">
+              <li><a href="tutorials.html#python" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">Python Tutorials</a></li>
+              <li><a href="tutorials.html#javascript" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">JavaScript</a></li>
+              <li><a href="tutorials.html#c" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">C Programming</a></li>
+              <li><a href="tutorials.html#cpp" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">C++</a></li>
+              <li><a href="tutorials.html#html-tailwind" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">HTML &amp; Tailwind CSS</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col">
+            <h3 class="mb-[18px] text-[0.885rem] font-bold uppercase tracking-[0.6px] text-[#14234b]">Compilers</h3>
+            <ul class="flex list-none flex-col gap-2.5">
+              <li><a href="compiler.html?lang=Python" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">Python Compiler</a></li>
+              <li><a href="compiler.html?lang=JavaScript" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">JavaScript Editor</a></li>
+              <li><a href="compiler.html?lang=C" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">C Compiler</a></li>
+              <li><a href="compiler.html?lang=C%2B%2B" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">C++ Compiler</a></li>
+              <li><a href="compiler.html?lang=HTML" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">HTML Editor</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col">
+            <h3 class="mb-[18px] text-[0.885rem] font-bold uppercase tracking-[0.6px] text-[#14234b]">Company</h3>
+            <ul class="flex list-none flex-col gap-2.5">
+              <li><a href="about.html" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">About Us</a></li>
+              <li><a href="about.html#contact" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">Contact</a></li>
+              <li><a href="about.html#contact" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">Careers</a></li>
+              <li><a href="about.html#privacy" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">Privacy Policy</a></li>
+              <li><a href="about.html#terms" class="inline-block text-[0.9rem] text-slate-600 transition-[color,transform] duration-[180ms] hover:translate-x-[3px] hover:text-[#0056d2]">Terms of Use</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="border-t border-[#eef2f7] pt-6 text-center">
+          <p class="text-[0.85rem] font-normal text-slate-500">&copy; Programiz. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+<div class="invisible fixed bottom-6 right-6 z-[999] translate-y-[100px] rounded-lg bg-[#14234b] px-5 py-3 text-[0.885rem] font-medium text-white opacity-0 shadow-[0_10px_25px_rgba(0,0,0,0.15)] transition-[transform,opacity,visibility] duration-300 [&.is-visible]:visible [&.is-visible]:translate-y-0 [&.is-visible]:opacity-100" id="toastNotification" role="alert" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programiz Admin</title>
+  <script>
+    window.tailwind = {
+      config: {
+        theme: {
+          screens: { max520: { max: '520px' }, max640: { max: '640px' }, max768: { max: '768px' }, max868: { max: '868px' }, max1024: { max: '1024px' }, sm: '640px', md: '768px', lg: '1024px', xl: '1280px' },
+          extend: { fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'] } }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-700">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 max640:px-4">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-[#0056d2]">Programiz</p>
+        <h1 class="text-2xl font-extrabold text-[#14234b]">Admin dashboard</h1>
+      </div>
+      <a href="index.html" class="rounded-md border border-slate-300 px-4 py-2 font-semibold text-[#14234b] hover:bg-slate-50">View site</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-8 px-6 py-8 max640:px-4">
+    <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="accessTitle">
+      <h2 id="accessTitle" class="mb-2 text-xl font-bold text-[#14234b]">Admin access</h2>
+      <p class="mb-4 text-sm text-slate-600">Enter the ADMIN_API_KEY configured on the backend. The key is kept only for this browser session.</p>
+      <form id="adminAuthForm" class="flex flex-wrap items-end gap-3">
+        <div class="min-w-[260px] flex-1"><label for="adminApiKey" class="mb-1 block text-sm font-semibold">Admin API key</label><input id="adminApiKey" type="password" autocomplete="current-password" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+        <button id="adminConnectButton" type="submit" class="rounded-md bg-[#0056d2] px-5 py-2.5 font-semibold text-white hover:bg-[#0043a8]">Connect</button>
+        <button id="adminDisconnectButton" type="button" class="rounded-md border border-slate-300 px-5 py-2.5 font-semibold text-[#14234b] hover:bg-slate-50">Disconnect</button>
+      </form>
+      <p id="adminFeedback" class="mt-4 hidden rounded-lg border p-3 text-sm" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="grid grid-cols-2 gap-8 max1024:grid-cols-1">
+      <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="tutorialAdminTitle">
+        <h2 id="tutorialAdminTitle" class="mb-5 text-xl font-bold text-[#14234b]">Tutorials</h2>
+        <form id="tutorialForm" class="mb-7 grid grid-cols-2 gap-4 max640:grid-cols-1">
+          <input name="id" type="hidden">
+          <div><label class="mb-1 block text-sm font-semibold" for="tutorialTitle">Title</label><input id="tutorialTitle" name="title" maxlength="100" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="tutorialSlug">Slug</label><input id="tutorialSlug" name="slug" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div class="col-span-2 max640:col-span-1"><label class="mb-1 block text-sm font-semibold" for="tutorialDescription">Description</label><textarea id="tutorialDescription" name="description" rows="3" maxlength="500" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></textarea></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="tutorialLanguage">Compiler category</label><input id="tutorialLanguage" name="compilerLanguage" list="compilerLanguageSuggestions" maxlength="40" required placeholder="e.g. Python, Java, Rust" class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="tutorialImage">Thumbnail (JPEG, PNG, WebP; max 5 MB)</label><input id="tutorialImage" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm"></div>
+          <label class="col-span-2 flex items-center gap-2 text-sm max640:col-span-1"><input name="published" type="checkbox" checked class="h-4 w-4 accent-[#0056d2]">Published</label>
+          <div class="col-span-2 flex gap-3 max640:col-span-1"><button type="submit" class="rounded-md bg-[#0056d2] px-4 py-2 font-semibold text-white hover:bg-[#0043a8]">Save tutorial</button><button type="reset" class="rounded-md border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-50">Clear</button></div>
+        </form>
+        <div class="overflow-x-auto"><table class="w-full min-w-[560px] text-left text-sm"><thead class="bg-slate-100 text-[#14234b]"><tr><th class="p-3">Tutorial</th><th class="p-3">Language</th><th class="p-3">Status</th><th class="p-3">Actions</th></tr></thead><tbody id="tutorialTableBody" class="divide-y divide-slate-200"><tr><td class="p-3" colspan="4">Connect to load tutorials.</td></tr></tbody></table></div>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="compilerAdminTitle">
+        <h2 id="compilerAdminTitle" class="mb-5 text-xl font-bold text-[#14234b]">Compilers</h2>
+        <form id="compilerForm" class="mb-7 grid grid-cols-2 gap-4 max640:grid-cols-1">
+          <input name="id" type="hidden">
+          <div><label class="mb-1 block text-sm font-semibold" for="compilerLanguage">Category / language</label><input id="compilerLanguage" name="language" list="compilerLanguageSuggestions" maxlength="40" required placeholder="e.g. Python, Java, Rust" class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="compilerTitle">Display title</label><input id="compilerTitle" name="title" maxlength="80" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div class="col-span-2 max640:col-span-1"><label class="mb-1 block text-sm font-semibold" for="compilerDescription">Description</label><textarea id="compilerDescription" name="description" rows="2" maxlength="300" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></textarea></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="compilerFileName">File name</label><input id="compilerFileName" name="fileName" maxlength="40" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="compilerBadge">Editor badge</label><input id="compilerBadge" name="badge" maxlength="60" required class="w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-[#0056d2] focus:ring-2 focus:ring-blue-100"></div>
+          <div><label class="mb-1 block text-sm font-semibold" for="compilerIcon">Icon (JPEG, PNG, WebP; max 5 MB)</label><input id="compilerIcon" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm"></div>
+          <label class="flex items-center gap-2 text-sm"><input name="enabled" type="checkbox" checked class="h-4 w-4 accent-[#0056d2]">Enabled</label>
+          <div class="col-span-2 flex gap-3 max640:col-span-1"><button type="submit" class="rounded-md bg-[#0056d2] px-4 py-2 font-semibold text-white hover:bg-[#0043a8]">Save compiler</button><button type="reset" class="rounded-md border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-50">Clear</button></div>
+        </form>
+        <div class="overflow-x-auto"><table class="w-full min-w-[560px] text-left text-sm"><thead class="bg-slate-100 text-[#14234b]"><tr><th class="p-3">Compiler</th><th class="p-3">File</th><th class="p-3">Status</th><th class="p-3">Actions</th></tr></thead><tbody id="compilerTableBody" class="divide-y divide-slate-200"><tr><td class="p-3" colspan="4">Connect to load compilers.</td></tr></tbody></table></div>
+      </section>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 max1024:grid-cols-1">
+      <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="messagesTitle">
+        <h2 id="messagesTitle" class="mb-5 text-xl font-bold text-[#14234b]">Contact messages</h2>
+        <div class="overflow-x-auto"><table class="w-full min-w-[560px] text-left text-sm"><thead class="bg-slate-100 text-[#14234b]"><tr><th class="p-3">Received</th><th class="p-3">From</th><th class="p-3">Message</th></tr></thead><tbody id="messagesTableBody" class="divide-y divide-slate-200"><tr><td class="p-3" colspan="3">Connect to load messages.</td></tr></tbody></table></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="signupsTitle">
+        <h2 id="signupsTitle" class="mb-5 text-xl font-bold text-[#14234b]">PRO signup requests</h2>
+        <div class="overflow-x-auto"><table class="w-full min-w-[480px] text-left text-sm"><thead class="bg-slate-100 text-[#14234b]"><tr><th class="p-3">Received</th><th class="p-3">Name</th><th class="p-3">Email</th><th class="p-3">Status</th></tr></thead><tbody id="signupsTableBody" class="divide-y divide-slate-200"><tr><td class="p-3" colspan="4">Connect to load signups.</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <datalist id="compilerLanguageSuggestions">
+    <option value="Python"></option>
+    <option value="JavaScript"></option>
+    <option value="HTML"></option>
+    <option value="C"></option>
+    <option value="C++"></option>
+    <option value="Java"></option>
+    <option value="C#"></option>
+    <option value="Go"></option>
+    <option value="Rust"></option>
+    <option value="PHP"></option>
+    <option value="Ruby"></option>
+  </datalist>
+  <script src="admin.js"></script>
+</body>
+</html>
